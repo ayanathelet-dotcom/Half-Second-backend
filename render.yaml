@@ -1,0 +1,40 @@
+# Render "Blueprint": Render > New > Blueprint, pick this repository, then fill in the secret values.
+services:
+  - type: web
+    name: half-second-api
+    runtime: node
+    plan: starter # the free plan sleeps after 15 minutes of no traffic
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URLS
+        sync: false
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: CLOUDINARY_FOLDER
+        value: half-second/portfolio
+      - key: MAX_VIDEO_SIZE_MB
+        value: "100"
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: NOTIFY_EMAIL
+        sync: false
